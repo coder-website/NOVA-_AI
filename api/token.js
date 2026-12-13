@@ -1,6 +1,8 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Méthode non autorisée" });
+    return res.status(405).json({
+      error: "Méthode non autorisée"
+    });
   }
 
   try {
@@ -24,8 +26,12 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           uses: 1,
-          expireTime: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-          newSessionExpireTime: new Date(Date.now() + 60 * 1000).toISOString(),
+          expireTime: new Date(
+            Date.now() + 30 * 60 * 1000
+          ).toISOString(),
+          newSessionExpireTime: new Date(
+            Date.now() + 60 * 1000
+          ).toISOString(),
           liveConnectConstraints: {
             model: "models/" + model,
             config: {
@@ -46,7 +52,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       token: data.name,
-      model
+      model: model
     });
 
   } catch (error) {
