@@ -1,8 +1,7 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Méthode non autorisée"
-    });
+    return res.status(405).json({ error: "Méthode non autorisée" });
   }
 
   try {
@@ -14,8 +13,6 @@ export default async function handler(req, res) {
       });
     }
 
-    const model = "gemini-2.5-flash-native-audio-preview-12-2025";
-
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1alpha/auth_tokens",
       {
@@ -25,18 +22,8 @@ export default async function handler(req, res) {
           "x-goog-api-key": key
         },
         body: JSON.stringify({
-          uses: 1,
-          expireTime: new Date(
-            Date.now() + 30 * 60 * 1000
-          ).toISOString(),
-          newSessionExpireTime: new Date(
-            Date.now() + 60 * 1000
-          ).toISOString(),
-          liveConnectConstraints: {
-            model: "models/" + model,
-            config: {
-              responseModalities: ["AUDIO"]
-            }
+          authToken: {
+            uses: 1
           }
         })
       }
@@ -51,8 +38,7 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json({
-      token: data.name,
-      model: model
+      token: data.name
     });
 
   } catch (error) {
